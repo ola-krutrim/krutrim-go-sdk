@@ -57,6 +57,7 @@ type CreateUserParams struct {
 
 func (c *IAMClient) CreateUser(ctx context.Context, body CreateUserParams, opts ...option.RequestOption) (res map[string]any, err error) {
 	opts = slices.Concat(c.Options, opts)
+	opts = c.withAuth(opts)
 
 	opts = append(opts,
 		option.WithHeader("Accept", "*/*"),
