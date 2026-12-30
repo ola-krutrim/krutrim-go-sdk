@@ -43,7 +43,9 @@ func (r *KBV1VolumeService) New(ctx context.Context, params KBV1VolumeNewParams,
 	if !param.IsOmitted(params.XAccountID) {
 		opts = append(opts, option.WithHeader("x-account-id", fmt.Sprintf("%s", params.XAccountID)))
 	}
-	params.AvailabilityZone = "nova"
+	if params.AvailabilityZone == "" {
+		params.AvailabilityZone = "nova"
+	}
 	opts = slices.Concat(r.Options, opts)
 	path := "kbs/v1/volumes"
 	err = requestconfig.ExecuteNewRequest(ctx, http.MethodPost, path, params, &res, opts...)
